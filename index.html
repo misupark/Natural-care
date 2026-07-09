@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>형상체질로 알아보는 나의 건강 상태</title>
+<meta name="description" content="타고난 얼굴형과 오늘 끌리는 색, 생년월일 사주로 읽는 나의 몸 신호. 자연치유 데일리 리딩.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendard-dynamic-subset.css">
+<style>
+  :root{
+    --paper:#FBF7EF; --paper-2:#FFFDF8; --ink:#2E2A20; --ink-soft:#6B6353;
+    --line:#ECE3D2; --green:#4E7A46; --green-2:#6F9A5F; --brown:#9A6A47; --pop:#E39A5E;
+    --el-mok:#5F8A4F; --el-hwa:#C25A44; --el-to:#D8A24A; --el-geum:#98A0A2; --el-su:#3E4C6B;
+    --font:'Pretendard Variable',Pretendard,'Malgun Gothic','Apple SD Gothic Neo','맑은 고딕',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --paper:#191712; --paper-2:#221F18; --ink:#EFEADE; --ink-soft:#ADA593;
+      --line:#33301F; --green:#8FB77F; --green-2:#749A63; --brown:#C79A6E; --pop:#EDAE74;
+      --el-mok:#8FB77F; --el-hwa:#D9836E; --el-to:#E3BB6C; --el-geum:#B4BBBD; --el-su:#7A8AB0; }
+  }
+  :root[data-theme="light"]{ --paper:#FBF7EF; --paper-2:#FFFDF8; --ink:#2E2A20; --ink-soft:#6B6353;
+    --line:#ECE3D2; --green:#4E7A46; --green-2:#6F9A5F; --brown:#9A6A47; --pop:#E39A5E;
+    --el-mok:#5F8A4F; --el-hwa:#C25A44; --el-to:#D8A24A; --el-geum:#98A0A2; --el-su:#3E4C6B; }
+  :root[data-theme="dark"]{ --paper:#191712; --paper-2:#221F18; --ink:#EFEADE; --ink-soft:#ADA593;
+    --line:#33301F; --green:#8FB77F; --green-2:#749A63; --brown:#C79A6E; --pop:#EDAE74;
+    --el-mok:#8FB77F; --el-hwa:#D9836E; --el-to:#E3BB6C; --el-geum:#B4BBBD; --el-su:#7A8AB0; }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--font);
+    line-height:1.7; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  .app{ width:100%; max-width:520px; padding:20px 18px 56px; flex:1; }
+
+  .topbar{ display:flex; justify-content:space-between; align-items:center; padding:6px 2px 18px; }
+  .brand{ font-weight:800; color:var(--green); font-size:15px; display:flex; align-items:center; gap:7px; }
+  .brand .dot{ width:9px; height:9px; border-radius:50%; background:var(--pop); }
+  .theme-btn{ font-size:12px; color:var(--ink-soft); background:transparent; border:1px solid var(--line);
+    border-radius:999px; padding:6px 12px; cursor:pointer; font-family:var(--font); }
+  .theme-btn:focus-visible{ outline:2px solid var(--pop); outline-offset:2px; }
+
+  .screen{ display:none; animation:fade .4s ease; }
+  .screen.on{ display:block; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none;} }
+  @media (prefers-reduced-motion:reduce){ .screen.on{ animation:none; } }
+
+  .badge{ width:70px; height:70px; border-radius:22px; display:flex; align-items:center; justify-content:center;
+    margin:22px auto 20px; font-size:30px; background:var(--pop); color:#fff;
+    box-shadow:0 8px 22px -8px color-mix(in srgb, var(--pop) 70%, transparent); }
+  h1{ font-weight:800; text-align:center; text-wrap:balance; font-size:27px; line-height:1.32; margin:0 0 12px; }
+  .lead{ text-align:center; color:var(--ink-soft); font-size:15px; margin:0 auto 22px; max-width:32ch; }
+  .note{ background:var(--paper-2); border:1px solid var(--line); border-radius:14px;
+    padding:13px 15px; font-size:13px; color:var(--ink-soft); margin:0 0 22px; }
+  .note b{ color:var(--ink); }
+
+  .btn{ display:block; width:100%; font-family:var(--font); font-size:16px; font-weight:800;
+    color:#fff; background:var(--green); border:none; border-radius:15px; padding:16px; cursor:pointer;
+    transition:transform .12s ease, box-shadow .2s ease; box-shadow:0 6px 16px -8px color-mix(in srgb,var(--green) 65%,transparent); }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn:focus-visible{ outline:2px solid var(--pop); outline-offset:2px; }
+  .btn.sub{ background:transparent; color:var(--ink-soft); border:1px solid var(--line); box-shadow:none; font-size:14px; font-weight:700; }
+  .btn.pop{ background:var(--pop); box-shadow:0 6px 16px -8px color-mix(in srgb,var(--pop) 70%,transparent); }
+  .btn.line{ background:var(--paper-2); color:var(--green); border:1.5px solid var(--green); box-shadow:none; }
+  .btn[disabled]{ opacity:.5; cursor:not-allowed; transform:none; }
+  .btnrow{ display:flex; flex-direction:column; gap:10px; }
+
+  .field{ margin:0 0 16px; }
+  .field label{ display:block; font-size:13px; font-weight:800; color:var(--ink-soft); margin-bottom:6px; }
+  .field input, .field textarea{ width:100%; font-family:var(--font); font-size:15px; color:var(--ink);
+    background:var(--paper-2); border:1.5px solid var(--line); border-radius:12px; padding:13px 14px; }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--green-2); }
+  .field textarea{ resize:vertical; }
+
+  .qhead{ text-align:center; margin:8px 0 22px; }
+  .qstep{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--brown); font-weight:800; }
+  .qtitle{ font-weight:800; font-size:22px; margin:8px 0 0; text-wrap:balance; }
+  .qsub{ color:var(--ink-soft); font-size:13.5px; margin-top:6px; }
+  .options{ display:flex; flex-direction:column; gap:12px; }
+  .opt{ display:flex; align-items:center; gap:16px; text-align:left; width:100%;
+    background:var(--paper-2); border:1.5px solid var(--line); border-radius:16px;
+    padding:15px 18px; cursor:pointer; font-family:var(--font); color:var(--ink);
+    transition:border-color .15s, transform .12s; }
+  .opt:hover{ border-color:var(--green-2); transform:translateY(-1px); }
+  .opt:focus-visible{ outline:2px solid var(--pop); outline-offset:2px; }
+  .opt .ill{ flex:none; width:46px; height:46px; color:var(--green-2); }
+  .opt .otext{ font-size:15.5px; font-weight:700; line-height:1.4; }
+  .opt .osub{ display:block; font-size:12.5px; color:var(--ink-soft); font-weight:500; margin-top:2px; }
+  .opt > *, .colorbtn > *{ pointer-events:none; }
+
+  .colors{ display:flex; flex-wrap:wrap; gap:16px; justify-content:center; }
+  .colorbtn{ background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:8px; font-family:var(--font); }
+  .colorbtn .dotc{ width:66px; height:66px; border-radius:50%; border:2px solid rgba(0,0,0,.08); transition:transform .12s, box-shadow .2s; }
+  .colorbtn:hover .dotc{ transform:translateY(-2px) scale(1.04); box-shadow:0 8px 18px -8px rgba(0,0,0,.3); }
+  .colorbtn:focus-visible{ outline:2px solid var(--pop); outline-offset:3px; border-radius:12px; }
+  .colorbtn .clabel{ font-size:13px; font-weight:700; color:var(--ink-soft); }
+
+  .back{ margin-top:22px; text-align:center; }
+  .back button{ background:none; border:none; color:var(--ink-soft); font-size:13px; cursor:pointer; font-family:var(--font); }
+
+  .rtop{ display:flex; align-items:center; gap:12px; justify-content:center; margin:6px 0 2px; }
+  .rtop .sh{ width:44px; height:44px; }
+  .rtop .rt-name{ font-weight:800; font-size:19px; }
+  .rtop .rt-face{ font-size:12.5px; color:var(--ink-soft); }
+  .rbig{ text-align:center; font-weight:800; font-size:24px; margin:12px 0 4px; text-wrap:balance; }
+  .rbig .hl{ color:var(--pop); }
+  .card{ background:var(--paper-2); border:1px solid var(--line); border-radius:18px; padding:18px 20px; margin:14px 0; }
+  .card h3{ margin:0 0 8px; font-size:12.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--brown); font-weight:800; display:flex; align-items:center; gap:8px; }
+  .card p{ margin:0 0 8px; font-size:15px; }
+  .card p:last-child{ margin-bottom:0; }
+  .card b{ color:var(--ink); }
+  .sw{ width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.15); display:inline-block; vertical-align:-3px; }
+  .foodline{ background:color-mix(in srgb,var(--green) 8%,var(--paper-2)); border-radius:12px; padding:10px 14px; font-size:14.5px; }
+  .lucky{ background:color-mix(in srgb,var(--pop) 12%,var(--paper-2)); border:1px solid color-mix(in srgb,var(--pop) 35%,var(--line)); }
+  .disc{ font-size:12px; color:var(--ink-soft); text-align:center; margin:14px 0 20px; line-height:1.6; }
+  .foot{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:26px; }
+
+  .consent{ display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--ink-soft);
+    background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin:4px 0 0; }
+  .consent input{ margin-top:3px; flex:none; width:18px; height:18px; }
+  .link{ background:none; border:none; color:var(--green); text-decoration:underline; cursor:pointer; font-size:13px; font-family:var(--font); padding:0; }
+  .privacy-box{ display:none; background:var(--paper-2); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px; font-size:12.5px; color:var(--ink-soft); margin:10px 0 0; line-height:1.7; }
+  .privacy-box.on{ display:block; }
+  .err{ color:var(--el-hwa); font-size:13px; text-align:center; margin:12px 0 0; min-height:18px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span class="brand"><span class="dot"></span>형상체질 건강체크</span>
+    <button class="theme-btn" id="themeBtn" type="button">테마</button>
+  </div>
+
+  <!-- INTRO -->
+  <section class="screen on" id="s-intro">
+    <div class="badge">🌿</div>
+    <h1>내 얼굴형,<br>어떤 건강 타입일까?</h1>
+    <p class="lead">타고난 얼굴형으로 나의 형상체질을 알아보고, 체질에 맞는 건강 신호·좋은 음식·추천 활동·경락점까지 확인해요. 다시 올 땐 오늘 끌리는 색으로 지금 내 몸 상태도 살펴봐요.</p>
+    <div class="field">
+      <label>생년월일 <span style="font-weight:500;color:var(--ink-soft)">(사주 참고용 · 선택)</span></label>
+      <input id="birth" type="date" min="1920-01-01" max="2025-12-31">
+    </div>
+    <div class="note">🪞 <b>본래의(타고난) 얼굴형</b>으로, 앞머리는 넘기고 <b>정면 거울/사진</b>을 보며 답해주세요. 가벼운 참고용이에요.</div>
+    <div class="btnrow">
+      <button class="btn" id="firstBtn" type="button">처음이에요 · 내 체질 알아보기</button>
+      <button class="btn line" id="returnBtn" type="button">다시 왔어요 · 오늘의 색 보기</button>
+    </div>
+  </section>
+
+  <!-- FACE QUESTIONS -->
+  <section class="screen" id="s-q">
+    <div class="qhead"><div class="qstep" id="qstep">얼굴형 · 질문 1</div><div class="qtitle" id="qtitle"></div></div>
+    <div class="options" id="options"></div>
+    <div class="back"><button id="backBtn" type="button">← 이전</button></div>
+  </section>
+
+  <!-- TODAY COLOR -->
+  <section class="screen" id="s-color">
+    <div class="qhead"><div class="qstep">오늘의 색</div><div class="qtitle">오늘 가장 끌리는 색은?</div><div class="qsub">눈이 먼저 가는 색을 골라주세요</div></div>
+    <div class="colors" id="colorBtns"></div>
+    <div class="back"><button id="colorBack" type="button">← 처음으로</button></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-result">
+    <div id="result-body"></div>
+    <button class="btn pop" id="consultBtn" type="button">자연치유사 상담 신청하기</button>
+    <p class="disc">본 리딩은 오행 전통 이론(황제내경) 기반의 가벼운 참고용이며, 의학적 진단·치료를 대체하지 않아요. 경락점·처방은 진료를 통해 확정됩니다.</p>
+    <button class="btn sub" id="againBtn" type="button">처음으로</button>
+    <p class="foot">카인드닥터 자연치유</p>
+  </section>
+
+  <!-- CONSULT FORM -->
+  <section class="screen" id="s-form">
+    <div class="qhead"><div class="qstep">상담 신청</div><div class="qtitle">자연치유사 상담 남기기</div></div>
+    <p class="lead" style="margin-bottom:20px">연락처를 남겨주시면 자연치유사가 연락드려요.</p>
+    <div class="field"><label>이름</label><input id="f-name" type="text" placeholder="성함" autocomplete="name"></div>
+    <div class="field"><label>연락처</label><input id="f-contact" type="text" placeholder="전화번호 또는 카톡 ID"></div>
+    <div class="field"><label>남기실 말 (선택)</label><textarea id="f-memo" rows="3" placeholder="증상·궁금한 점 등"></textarea></div>
+    <label class="consent"><input type="checkbox" id="f-agree"><span>[필수] 개인정보 수집·이용에 동의합니다. <button type="button" class="link" id="privacyBtn">자세히</button></span></label>
+    <div class="privacy-box" id="privacyBox">
+      · <b>수집 항목:</b> 이름, 연락처, (선택)남긴 말, 문진 결과(체질·색·생년)<br>
+      · <b>수집 목적:</b> 자연치유 상담 연결 및 안내<br>
+      · <b>보관·이용:</b> 상담 처리 목적 달성 후 지체 없이 파기 (관련 법령이 정한 기간이 있으면 그에 따름)<br>
+      · 동의를 거부할 수 있으며, 이 경우 상담 신청이 제한됩니다.
+    </div>
+    <p class="err" id="formErr"></p>
+    <button class="btn pop" id="submitBtn" type="button" style="margin-top:6px">상담 신청하기</button>
+    <button class="btn sub" id="kakaoBtn" type="button" style="margin-top:10px">또는 카톡으로 바로 문의</button>
+    <div class="back"><button id="formBackBtn" type="button">← 결과로</button></div>
+  </section>
+
+  <!-- DONE -->
+  <section class="screen" id="s-done">
+    <div class="badge" style="background:var(--green)">✓</div>
+    <h1>신청이 접수됐어요</h1>
+    <p class="lead">자연치유사가 남겨주신 연락처로 곧 연락드릴게요. 감사합니다 🌿</p>
+    <button class="btn sub" id="doneBtn" type="button">처음으로</button>
+  </section>
+</div>
+
+<script>
+  var KAKAO_URL="";
+  var SUPABASE_URL="https://tykeaghdjoxbgilqvmvn.supabase.co";
+  var SUPABASE_KEY="sb_publishable_mXMpNp-9MTNfluc5dNUeKg_UPQbC2O2";
+
+  // 오행별 통합 데이터 (체질 & 색이 모두 참조)
+  var EL = {
+    mok:{ ko:'목(木)', organ:'간(肝)·담', shape:'rect', face:'직사각형 얼굴', colorLabel:'초록·청록', hex:'#5F8A4F',
+      traits:'곧고 성장 지향적이며 추진력이 있어요. 스트레스를 받으면 간 기운이 쉽게 뭉쳐요.',
+      signals:['피로가 쉽게 쌓임','눈이 뻑뻑하고 무거움','근육이 뭉치고 예민해짐'],
+      foods:['미나리·부추','매실·자두','녹색 잎채소'],
+      activities:['가벼운 스트레칭·산책','먼 곳 보며 눈 쉬기','감정을 글로 풀어내기'],
+      meridian:'태충(발등)·눈 주위 지압, 어깨 승모근 이완',
+      reason:'초록에 끌린 건 간(肝)이 쉬고 싶다는 신호일 수 있어요. 눈과 마음이 피로했다면 몸이 초록의 편안함을 찾는 거예요.',
+      rest:'오늘은 조금 쉬어가며 나를 위한 시간을 가져보세요.' },
+    hwa:{ ko:'화(火)', organ:'심장(心)·소장', shape:'itri', face:'역삼각형 얼굴', colorLabel:'붉은색', hex:'#C25A44',
+      traits:'열정적이고 활발하며 표현력이 좋아요. 기운이 과열되면 심장·수면에 부담이 와요.',
+      signals:['가슴이 두근거림','열이 오르고 얼굴이 달아오름','잠이 얕고 마음이 조급함'],
+      foods:['대추·연자육','상추·쓴 나물','녹차(적정)'],
+      activities:['명상·복식호흡','충분한 수면 확보','자극적인 것 잠시 줄이기'],
+      meridian:'신문(손목 안쪽)·가슴 이완, 목 뒤 풀기',
+      reason:'빨강에 끌린 건 활력·따뜻함이 필요하다는 신호일 수 있어요. 기운이 처지거나 마음이 식었을 때 몸이 붉은 기운을 찾아요.',
+      rest:'마음을 한 템포 늦추고, 깊게 호흡해보세요.' },
+    to:{ ko:'토(土)', organ:'비장(脾)·위', shape:'circle', face:'둥근 원형 얼굴', colorLabel:'노란색', hex:'#D8A24A',
+      traits:'온화하고 포용력이 있으며 안정을 추구해요. 생각이 많아지면 소화 기운이 약해져요.',
+      signals:['소화가 더부룩함','생각이 많고 나른함','입맛이 들쭉날쭉'],
+      foods:['호박·단호박','마·기장','대추(적정)'],
+      activities:['따뜻한 규칙적인 식사','식후 가벼운 걷기','생각 비우는 시간'],
+      meridian:'족삼리(무릎 아래)·중완(명치 아래), 복부 이완',
+      reason:'노랑에 끌린 건 비위(脾胃)가 안정과 온기를 원한다는 신호일 수 있어요. 속이 지치고 생각이 많을 때 노랑이 편안하게 느껴져요.',
+      rest:'따뜻하고 규칙적인 한 끼로 속을 달래주세요.' },
+    geum:{ ko:'금(金)', organ:'폐(肺)·대장', shape:'square', face:'정사각형 얼굴', colorLabel:'흰색', hex:'#C9C3B4',
+      traits:'단정하고 원칙적이며 섬세해요. 건조하거나 긴장하면 폐·피부·대장이 예민해져요.',
+      signals:['호흡·기관지가 예민함','피부가 건조함','기분이 가라앉음'],
+      foods:['배·도라지','무·연근','충분한 수분'],
+      activities:['깊은 심호흡·환기','피부 보습','마음 정리·비우기'],
+      meridian:'태연(손목)·합곡(엄지·검지 사이), 가슴·어깨 열기',
+      reason:'흰색에 끌린 건 폐(肺)가 맑음과 정리를 원한다는 신호일 수 있어요. 답답하거나 비우고 싶을 때 흰색이 끌려요.',
+      rest:'맑게 환기하고, 물 한 잔으로 촉촉함을 채워주세요.' },
+    su:{ ko:'수(水)', organ:'신장(腎)·방광', shape:'tri', face:'삼각형 얼굴', colorLabel:'검정·남색', hex:'#3E4C6B',
+      traits:'침착하고 지혜로우며 유연해요. 기운이 떨어지면 신장·허리·의지력이 약해져요.',
+      signals:['허리·무릎이 시큰함','붓고 몸이 무거움','기력 저하와 불안'],
+      foods:['검은콩·검은깨','미역·다시마·김','죽염·젓갈·동치미'],
+      activities:['족욕·몸 보온','허리 스트레칭','충분한 휴식'],
+      meridian:'태계(안쪽 복사뼈)·용천(발바닥), 허리 이완',
+      reason:'검정·남색에 끌린 건 신(腎)이 휴식과 충전을 원한다는 신호일 수 있어요. 기력이 떨어지고 차분함이 필요할 때 이 색을 찾아요.',
+      rest:'몸을 따뜻이 보온하고, 충분히 쉬어주세요.' }
+  };
+
+  var COLORS = [
+    {k:'green',  el:'mok',  label:'초록',      hex:'#5F8A4F'},
+    {k:'red',    el:'hwa',  label:'빨강',      hex:'#C25A44'},
+    {k:'yellow', el:'to',   label:'노랑',      hex:'#D8A24A'},
+    {k:'white',  el:'geum', label:'흰색',      hex:'#EAE4D6'},
+    {k:'black',  el:'su',   label:'검정·남색', hex:'#2F384E'}
+  ];
+  function colorByKey(k){ for(var i=0;i<COLORS.length;i++){ if(COLORS[i].k===k) return COLORS[i]; } return null; }
+
+  // 오행 생극(生克): 강한 체질을 극(克)하거나 극당하는 장부가 '약한 장부'
+  var CONTROLS ={ mok:'to', hwa:'geum', to:'su', geum:'mok', su:'hwa' };   // 내가 극하는 것 (X克Y)
+  var CONTROLLED={ mok:'geum', hwa:'su', to:'mok', geum:'hwa', su:'to' };  // 나를 극하는 것 (Z克X)
+  function weakEls(x){ return [CONTROLS[x], CONTROLLED[x]]; }
+
+  // 사주(년주 천간) 오행 → 상생(어머니) 오행 = 행운
+  var MOTHER = { mok:'su', hwa:'mok', to:'hwa', geum:'to', su:'geum' };
+  function sajuEl(birth){ if(!birth) return null; var y=parseInt(String(birth).slice(0,4),10); if(!y) return null;
+    var stem=((y-4)%10+10)%10; return ['mok','hwa','to','geum','su'][Math.floor(stem/2)]; }
+
+  function shapeSVG(kind, w){
+    w=w||46; var s='stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"';
+    var inner={ widetop:'<path '+s+' d="M10 16 L54 16 L44 56 L20 56 Z"/>', widebot:'<path '+s+' d="M20 12 L44 12 L54 52 L10 52 Z"/>',
+      balanced:'<ellipse '+s+' cx="32" cy="34" rx="19" ry="24"/>', tall:'<rect '+s+' x="18" y="8" width="28" height="52" rx="9"/>',
+      even:'<rect '+s+' x="12" y="14" width="40" height="40" rx="9"/>', angular:'<rect '+s+' x="12" y="12" width="40" height="44" rx="4"/>',
+      round:'<circle '+s+' cx="32" cy="34" r="23"/>', rect:'<rect '+s+' x="18" y="8" width="28" height="52" rx="8"/>',
+      itri:'<path '+s+' d="M8 14 L56 14 L32 58 Z"/>', tri:'<path '+s+' d="M32 10 L56 56 L8 56 Z"/>', square:'<rect '+s+' x="12" y="12" width="40" height="44" rx="4"/>'
+    }[kind]||'';
+    return '<svg class="ill" viewBox="0 0 64 68" width="'+w+'" height="'+w+'" aria-hidden="true">'+inner+'</svg>';
+  }
+
+  var QUESTIONS={
+    q1:{ step:'얼굴형 · 질문 1', title:'이마 폭과 턱 폭을 비교하면?', opts:[
+      {ill:'widetop', text:'이마가 넓고 턱이 좁아요', sub:'위가 넓은 역삼각형 ▽', go:{result:'hwa'}},
+      {ill:'widebot', text:'턱이 넓고 이마가 좁아요', sub:'아래가 넓은 삼각형 △', go:{result:'su'}},
+      {ill:'balanced', text:'이마와 턱이 비슷해요', sub:'위아래 폭이 고른 편', go:{q:'q2'}} ]},
+    q2:{ step:'얼굴형 · 질문 2', title:'얼굴 세로 길이와 가로 폭은?', opts:[
+      {ill:'tall', text:'세로가 뚜렷이 길어요', sub:'길쭉한 직사각형 ▭', go:{result:'mok'}},
+      {ill:'even', text:'세로와 가로가 비슷해요', sub:'네모/둥근 쪽', go:{q:'q3'}} ]},
+    q3:{ step:'얼굴형 · 질문 3', title:'얼굴 윤곽(턱선)은 어떤가요?', opts:[
+      {ill:'angular', text:'각진 편이에요', sub:'턱선이 뚜렷한 정사각형 ▢', go:{result:'geum'}},
+      {ill:'round', text:'둥근 편이에요', sub:'부드러운 곡선의 원형 ○', go:{result:'to'}} ]}
+  };
+
+  var root=document.documentElement;
+  var navStack=[], mode='first', currentType=null, currentColor=null, currentQ=null, birthDate='';
+  function $(id){ return document.getElementById(id); }
+
+  $('themeBtn').addEventListener('click', function(){
+    var cur=root.getAttribute('data-theme'); var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme:dark)').matches;
+    root.setAttribute('data-theme', dark?'light':'dark');
+  });
+
+  function show(id){
+    ['s-intro','s-q','s-color','s-result','s-form','s-done'].forEach(function(x){ $(x).classList.toggle('on', x===id); });
+    window.scrollTo(0,0);
+  }
+
+  // localStorage
+  function saveLocal(){ try{ localStorage.setItem('chejil', JSON.stringify({type:currentType, birth:birthDate})); }catch(e){} }
+  function loadLocal(){ try{ return JSON.parse(localStorage.getItem('chejil')||'null'); }catch(e){ return null; } }
+
+  function renderQ(key){
+    currentQ=key; var q=QUESTIONS[key];
+    $('qstep').textContent=q.step; $('qtitle').textContent=q.title;
+    var box=$('options'); box.innerHTML='';
+    q.opts.forEach(function(o, idx){
+      var b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('data-idx', idx);
+      b.innerHTML=shapeSVG(o.ill)+'<span class="otext">'+o.text+'<span class="osub">'+o.sub+'</span></span>';
+      box.appendChild(b);
+    });
+    show('s-q');
+  }
+  $('options').addEventListener('click', function(e){
+    var el=e.target.closest('.opt'); if(!el) return;
+    var o=QUESTIONS[currentQ].opts[+el.getAttribute('data-idx')];
+    navStack.push(currentQ);
+    if(o.go.result){ currentType=o.go.result; saveLocal(); if(mode==='first'){ renderChejil(); } else { renderColors(); show('s-color'); } }
+    else{ renderQ(o.go.q); }
+  });
+
+  function renderColors(){
+    var box=$('colorBtns'); box.innerHTML='';
+    COLORS.forEach(function(c){
+      var b=document.createElement('button'); b.type='button'; b.className='colorbtn'; b.setAttribute('data-k', c.k);
+      b.innerHTML='<span class="dotc" style="background:'+c.hex+'"></span><span class="clabel">'+c.label+'</span>';
+      box.appendChild(b);
+    });
+  }
+  $('colorBtns').addEventListener('click', function(e){
+    var el=e.target.closest('.colorbtn'); if(!el) return;
+    currentColor=el.getAttribute('data-k'); renderColorReading();
+  });
+
+  function luckyHtml(){
+    var se=sajuEl(birthDate); if(!se) return '';
+    var m=MOTHER[se], e=EL[m];
+    return '<div class="card lucky"><h3>🍀 나의 행운의 색 <span style="color:var(--ink-soft);font-weight:600;text-transform:none;letter-spacing:0">· 재미로 보는</span></h3>'+
+      '<p>생년(년주) 기준 타고난 오행은 <b>'+EL[se].ko+'</b>이에요. 이를 북돋아 주는 <b>'+e.ko+'</b>의 색 — <span class="sw" style="background:'+e.hex+'"></span> <b>'+e.colorLabel+'</b>이 오늘의 행운색이에요.</p></div>';
+  }
+
+  function renderChejil(){
+    var t=EL[currentType];
+    var w=weakEls(currentType), wa=EL[w[0]], wb=EL[w[1]];
+    var signals=wa.signals.slice(0,2).concat(wb.signals.slice(0,2));
+    var foods=wa.foods.concat(wb.foods);
+    var acts=wa.activities.slice(0,2).concat(wb.activities.slice(0,2));
+    var html =
+      '<div class="rtop">'+shapeSVG(t.shape,44).replace('class="ill"','class="sh" style="color:'+t.hex+'"')+
+        '<div><div class="rt-name">'+t.ko+'형</div><div class="rt-face">'+t.face+'</div></div></div>'+
+      '<div class="rbig">당신은 <span class="hl">'+t.ko+'형</span>이에요</div>'+
+      '<div class="card"><h3>나의 체질 특성</h3><p>'+t.traits+'</p><p>강한 장부는 <b>'+t.organ+'</b> — 이미 튼튼하니, 더 북돋기보다 <b>균형</b>이 중요해요.</p></div>'+
+      '<div class="card"><h3>약한 장부 · 더 살펴야 할 곳</h3><p><b>'+wa.organ+'</b> · <b>'+wb.organ+'</b></p><p>생극(生克)상 상대적으로 약해지기 쉬운 장부예요.</p></div>'+
+      '<div class="card"><h3>몸이 안 좋을 때 신호</h3><p>· '+signals.join('<br>· ')+'</p></div>'+
+      '<div class="card"><h3>나와 잘 맞는 색</h3><p><span class="sw" style="background:'+wa.hex+'"></span> <b>'+wa.colorLabel+'</b> &nbsp; <span class="sw" style="background:'+wb.hex+'"></span> <b>'+wb.colorLabel+'</b></p><p>약한 장부를 도와 균형을 잡아줘요. (내 강한 기운의 색은 오히려 과할 수 있어요.)</p></div>'+
+      '<div class="card"><h3>섭취하면 좋은 음식</h3><p class="foodline">🍽️ '+foods.join(' · ')+'</p></div>'+
+      '<div class="card"><h3>추천 활동</h3><p>· '+acts.join('<br>· ')+'</p></div>'+
+      '<div class="card"><h3>풀어주면 좋은 경락점</h3><p>👐 '+wa.meridian+'<br>👐 '+wb.meridian+'</p></div>'+
+      luckyHtml();
+    $('result-body').innerHTML=html; show('s-result');
+  }
+
+  function renderColorReading(){
+    var c=colorByKey(currentColor), e=EL[c.el];
+    var tieHtml='';
+    if(currentType){
+      var t=EL[currentType], weak=weakEls(currentType), msg;
+      if(currentType===c.el){ msg='<b>'+t.ko+'형</b>은 타고나길 이 기운이 강해요. 오늘 더 끌린다면 오히려 과할 수 있으니, 북돋기보다 균형을 살펴보세요.'; }
+      else if(weak.indexOf(c.el)>=0){ msg='<b>'+t.ko+'형</b>이 원래 약해지기 쉬운 <b>'+e.organ+'</b> 쪽이에요. 오늘 몸이 이 기운을 채우고 싶어 하나 봐요 — 잘 챙겨주면 좋아요.'; }
+      else{ msg='<b>'+t.ko+'형</b>인 당신 — 오늘 <b>'+e.organ+'</b>에 신호가 왔어요. 어제·요즘 무리했다면 잠시 살펴봐 주세요.'; }
+      tieHtml='<div class="card"><h3>내 체질과의 관계</h3><p>'+msg+'</p></div>';
+    }
+    var html =
+      '<div class="rbig">오늘 <span class="hl">'+c.label+'</span>이 끌린 당신,<br>몸이 이런 신호를 보내요</div>'+
+      '<div class="card"><h3><span class="sw" style="background:'+c.hex+'"></span> 이 색이 끌린 이유</h3><p>'+e.reason+'</p>'+
+        '<p>오행에서 <b>'+c.label+'</b>은 <b>'+e.organ+'</b>과 이어져요. 요즘 이런 느낌이 있을 수 있어요:</p>'+
+        '<p>· '+e.signals.join('<br>· ')+'</p></div>'+
+      tieHtml+
+      '<div class="card"><h3>오늘의 추천</h3><p>'+e.rest+'</p>'+
+        '<p class="foodline">🍽️ <b>'+e.organ+'</b>에 좋은 음식 — '+e.foods.join(' · ')+'</p>'+
+        '<p style="margin-top:8px">🧘 추천 활동 — '+e.activities.join(' · ')+'</p>'+
+        '<p style="margin-top:8px">👐 경락점 — '+e.meridian+'</p></div>'+
+      luckyHtml();
+    $('result-body').innerHTML=html; show('s-result');
+  }
+
+  // intro
+  (function initIntro(){
+    var saved=loadLocal();
+    if(saved){ if(saved.birth){ $('birth').value=saved.birth; } }
+  })();
+
+  $('firstBtn').addEventListener('click', function(){
+    mode='first'; birthDate=$('birth').value; navStack=[]; currentType=null; currentColor=null; renderQ('q1');
+  });
+  $('returnBtn').addEventListener('click', function(){
+    mode='return'; birthDate=$('birth').value; navStack=[]; currentColor=null;
+    var saved=loadLocal();
+    if(saved && saved.type){ currentType=saved.type; if(!birthDate && saved.birth){ birthDate=saved.birth; } renderColors(); show('s-color'); }
+    else{ currentType=null; renderQ('q1'); } // 처음 방문 이력이 없으면 얼굴형부터
+  });
+  $('backBtn').addEventListener('click', function(){ var p=navStack.pop(); if(p){ renderQ(p); } else { show('s-intro'); } });
+  $('colorBack').addEventListener('click', function(){ show('s-intro'); });
+  $('againBtn').addEventListener('click', function(){ show('s-intro'); });
+
+  $('consultBtn').addEventListener('click', function(){ $('formErr').textContent=''; show('s-form'); });
+  $('formBackBtn').addEventListener('click', function(){ show('s-result'); });
+  $('doneBtn').addEventListener('click', function(){ show('s-intro'); });
+  $('privacyBtn').addEventListener('click', function(){ $('privacyBox').classList.toggle('on'); });
+  $('kakaoBtn').addEventListener('click', function(){
+    if(KAKAO_URL && KAKAO_URL.indexOf('http')===0){ window.open(KAKAO_URL,'_blank'); }
+    else{ alert('카톡 채널 주소를 아직 연결 안 했어요. (KAKAO_URL에 넣어주세요)'); }
+  });
+
+  $('submitBtn').addEventListener('click', function(){
+    var nm=$('f-name').value.trim(), ct=$('f-contact').value.trim(), mo=$('f-memo').value.trim(), ag=$('f-agree').checked, err=$('formErr');
+    if(!nm){ err.textContent='이름을 입력해주세요.'; return; }
+    if(!ct){ err.textContent='연락처를 입력해주세요.'; return; }
+    if(!ag){ err.textContent='개인정보 수집·이용에 동의해주세요.'; return; }
+    err.textContent=''; var btn=$('submitBtn'); btn.disabled=true; btn.textContent='신청 중...';
+    var payload={ name:nm, contact:ct, memo:mo, type:currentType, color:currentColor, birth:birthDate };
+    if(SUPABASE_URL && SUPABASE_KEY){
+      fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/consultations',{ method:'POST',
+        headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
+        body:JSON.stringify(payload) })
+      .then(function(r){ if(r.ok){ show('s-done'); } else { err.textContent='잠시 후 다시 시도해주세요.'; } })
+      .catch(function(){ err.textContent='네트워크 오류예요. 다시 시도해주세요.'; })
+      .then(function(){ btn.disabled=false; btn.textContent='상담 신청하기'; });
+    } else { console.log('상담 신청(테스트):', payload); setTimeout(function(){ btn.disabled=false; btn.textContent='상담 신청하기'; show('s-done'); }, 400); }
+  });
+</script>
+</body>
+</html>
